@@ -1,0 +1,101 @@
+name: Build APK Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Restore keystore dari secret (fallback: buat keystore sementara)
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          mkdir -p keystore
+          if [ -n "$SIGNING_KEYSTORE_B64" ]; then
+            echo "$SIGNING_KEYSTORE_B64" | base64 -d > keystore/nemotron-tv-release.keystore
+            echo "SIGNING_KEYSTORE_FILE=$(pwd)/keystore/nemotron-tv-release.keystore" >> $GITHUB_ENV
+          else
+            echo "WARNING: secret SIGNING_KEYSTORE_B64 tidak ada, pakai keystore lokal repo"
+          fi
+
+      - name: Build release APK
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Kumpulkan APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/
+          ls -la dist/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nemotron-tv-apk
+          path: dist/*.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Nemotron TV Build ${{ github.run_number }}
+          files: dist/*.apk
+          body: |
+            APK release Nemotron TV (universal + arm64-v8a + armeabi-v7a + x86 + x86_64).
+          generate_release_notes: true
+
+      - name: Perbarui update.json
+        run: |
+          VERSION_CODE=$(grep -oP 'versionCode\s*=\s*\K[0-9]+' app/build.gradle.kts | head -1)
+          VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -1)
+          CHANGELOG=$(git log -1 --pretty=%B | head -5)
+          python3 - << 'EOF'
+          import json, os
+          version_code = int(os.environ["VERSION_CODE"])
+          version_name = os.environ["VERSION_NAME"]
+          changelog = os.environ["CHANGELOG"].strip() or "Pembaruan rutin"
+          data = {
+              "version_code": version_code,
+              "version_name": version_name,
+              "download_url": "https://github.com/dugongyete-ui/nemotron-tv/releases/download/v%s/NemotronTV-v%s-universal-vc%s.apk" % (version_name, version_name, version_code),
+              "forceUpdate": False,
+              "message": changelog,
+              "show_notice": False,
+              "notice_title": "",
+              "notice_message": "",
+              "show_maintenance": False,
+              "maintenance_title": "",
+              "maintenance_message": ""
+          }
+          with open("update.json", "w") as f:
+              json.dump(data, f, indent=2)
+          EOF
+          echo "update.json diperbarui"
+
+      - name: Commit update.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add update.json || true
+          git diff --cached --quiet || git commit -m "chore: perbarui update.json [skip ci]"
+          git push || true

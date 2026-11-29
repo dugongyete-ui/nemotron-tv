@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat
+        android:key="adult_mode_enabled"
+        android:title="@string/pref_adult_title"
+        android:summary="@string/pref_adult_summary"
+        android:defaultValue="false" />
+    <SwitchPreferenceCompat
+        android:key="pip_mode_enabled"
+        android:title="@string/pref_pip_title"
+        android:summary="@string/pref_pip_summary"
+        android:defaultValue="false" />
+    <EditTextPreference
+        android:key="custom_epg_url"
+        android:title="@string/pref_epg_title"
+        android:summary="@string/pref_epg_summary"
+        android:dialogTitle="@string/pref_epg_title" />
+    <Preference
+        android:key="pref_xtream"
+        android:title="@string/pref_xtream_title"
+        android:summary="@string/pref_xtream_summary" />
+    <EditTextPreference
+        android:key="custom_m3u_list"
+        android:title="@string/pref_custom_m3u_title"
+        android:summary="@string/pref_custom_m3u_summary"
+        android:dialogTitle="@string/pref_custom_m3u_title" />
+    <EditTextPreference
+        android:key="local_m3u_content"
+        android:title="@string/pref_local_m3u_title"
+        android:summary="@string/pref_local_m3u_summary"
+        android:dialogTitle="@string/pref_local_m3u_title" />
+    <Preference
+        android:key="pref_reload"
+        android:title="@string/pref_reload_title"
+        android:summary="@string/pref_reload_summary" />
+    <Preference
+        android:key="pref_version"
+        android:title="@string/pref_version_title" />
+</PreferenceScreen>

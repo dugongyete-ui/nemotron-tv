@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nemotron TV</string>
+
+    <!-- Splash -->
+    <string name="splash_wordmark">NEMOTRON TV</string>
+    <string name="splash_loading">Memuat saluran…</string>
+    <string name="splash_offline">TIDAK ADA KONEKSI - MENAMPILKAN DATA TERSIMPAN</string>
+
+    <!-- Home -->
+    <string name="search_hint">Cari saluran</string>
+    <string name="no_channels">Tidak ada saluran</string>
+    <string name="retry">COBA LAGI</string>
+    <string name="offline_banner">TIDAK ADA KONEKSI - MENAMPILKAN DATA TERSIMPAN</string>
+    <string name="all_channels">SEMUA</string>
+    <string name="favorites">FAVORIT</string>
+    <string name="events">EVENT</string>
+    <string name="nav_events">EVENT</string>
+    <string name="nav_settings">PENGATURAN</string>
+
+    <!-- Player -->
+    <string name="status_connecting">MENGHUBUNGKAN</string>
+    <string name="status_reconnecting">MENYAMBUNG ULANG %1$d/%2$d</string>
+    <string name="status_unavailable">SIARAN BELUM TERSEDIA</string>
+    <string name="standby_subtitle">Menyiarkan ulang otomatis…</string>
+    <string name="live_label">LIVE</string>
+    <string name="epg_now">Sedang tayang</string>
+    <string name="epg_next">Berikutnya</string>
+    <string name="epg_empty">Informasi jadwal belum tersedia</string>
+    <string name="player_server_switch">Ganti server</string>
+    <string name="player_scale">Skala</string>
+    <string name="player_pip">Picture in Picture</string>
+    <string name="player_fullscreen">Layar penuh</string>
+    <string name="player_exit_fullscreen">Keluar layar penuh</string>
+    <string name="channel_list">Daftar saluran</string>
+
+    <!-- Quality badges -->
+    <string name="badge_4k">4K UHD</string>
+    <string name="badge_fhd">1080p FHD</string>
+    <string name="badge_hd">720p HD</string>
+    <string name="badge_drm">DRM LIVE</string>
+    <string name="badge_live">HD LIVE</string>
+    <string name="badge_unavailable">BELUM TERSEDIA</string>
+
+    <!-- Search -->
+    <string name="search_title">Pencarian</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="pref_adult_title">Mode Adult</string>
+    <string name="pref_adult_summary">Menampilkan sumber konten adult</string>
+    <string name="pref_pip_title">Picture in Picture</string>
+    <string name="pref_pip_summary">Melanjutkan pemutaran dalam jendela kecil saat keluar aplikasi</string>
+    <string name="pref_epg_title">EPG Custom URL</string>
+    <string name="pref_epg_summary">URL XMLTV gzip untuk panduan acara</string>
+    <string name="pref_xtream_title">Sumber Xtream</string>
+    <string name="pref_xtream_summary">Login server Xtream Codes</string>
+    <string name="pref_custom_m3u_title">Daftar M3U Custom</string>
+    <string name="pref_custom_m3u_summary">URL playlist M3U milikmu (satu per baris)</string>
+    <string name="pref_local_m3u_title">M3U Lokal</string>
+    <string name="pref_local_m3u_summary">Tempel isi file M3U di sini</string>
+    <string name="pref_reload_title">Muat Ulang Data</string>
+    <string name="pref_reload_summary">Menyegarkan semua sumber saluran</string>
+    <string name="pref_version_title">Versi</string>
+    <string name="on">AKTIF</string>
+    <string name="off">MATI</string>
+
+    <!-- Xtream login -->
+    <string name="xtream_title">Login Xtream</string>
+    <string name="xtream_url">URL server</string>
+    <string name="xtream_username">Username</string>
+    <string name="xtream_password">Password</string>
+    <string name="xtream_test">UJI KONEKSI</string>
+    <string name="xtream_save">SIMPAN</string>
+    <string name="xtream_test_ok">Koneksi berhasil: %1$d kategori, %2$d saluran</string>
+    <string name="xtream_test_fail">Koneksi gagal. Periksa URL, username, dan password.</string>
+    <string name="xtream_saved">Kredensial tersimpan</string>
+    <string name="xtream_m3u_hint">Atau tempel URL M3U yang sudah berisi kredensial</string>
+
+    <!-- Update / maintenance / notice -->
+    <string name="update_title">Pembaruan tersedia</string>
+    <string name="update_action">PERBARUI SEKARANG</string>
+    <string name="update_downloading">Mengunduh pembaruan…</string>
+    <string name="maintenance_exit">KELUAR</string>
+    <string name="notice_ok">OKE</string>
+
+    <!-- Security -->
+    <string name="guard_title">Peringatan keamanan</string>
+    <string name="guard_message">Aplikasi berjalan di lingkungan tidak aman. Sebagian fitur dimatikan untuk melindungi perangkatmu.</string>
+
+    <!-- Generic -->
+    <string name="loading">Memuat…</string>
+    <string name="empty_state">Tidak ada saluran</string>
+    <string name="error_state">Terjadi kesalahan</string>
+    <string name="close">TUTUP</string>
+</resources>
