@@ -80,18 +80,24 @@ jobs:
           version_code = int(os.environ["VERSION_CODE"])
           version_name = os.environ["VERSION_NAME"]
           changelog = os.environ["CHANGELOG"].strip() or "Pembaruan rutin"
+          existing = {}
+          try:
+              with open("update.json") as f:
+                  existing = json.load(f)
+          except Exception:
+              pass
           data = {
               "version_code": version_code,
               "version_name": version_name,
               "download_url": "https://github.com/dugongyete-ui/nemotron-tv/releases/download/v%s/NemotronTV-v%s-universal-vc%s.apk" % (version_name, version_name, version_code),
-              "forceUpdate": False,
+              "forceUpdate": existing.get("forceUpdate", False),
               "message": changelog,
-              "show_notice": False,
-              "notice_title": "",
-              "notice_message": "",
-              "show_maintenance": False,
-              "maintenance_title": "",
-              "maintenance_message": ""
+              "show_notice": existing.get("show_notice", False),
+              "notice_title": existing.get("notice_title", ""),
+              "notice_message": existing.get("notice_message", ""),
+              "show_maintenance": existing.get("show_maintenance", False),
+              "maintenance_title": existing.get("maintenance_title", ""),
+              "maintenance_message": existing.get("maintenance_message", "")
           }
           with open("update.json", "w") as f:
               json.dump(data, f, indent=2)
