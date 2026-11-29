@@ -2,12 +2,12 @@
   "version_code": 1,
   "version_name": "1.0.0",
   "download_url": "https://github.com/dugongyete-ui/nemotron-tv/releases/download/v1.0.0/NemotronTV-v1.0.0-universal-vc1.apk",
-  "forceUpdate": false,
-  "message": "fix: naikkan heap dan metaspace gradle untuk CI runner",
-  "show_notice": false,
-  "notice_title": "",
-  "notice_message": "",
+  "forceUpdate": true,
+  "message": "Rilis pertama Nemotron TV",
+  "show_notice": true,
+  "notice_title": "Peringatan",
+  "notice_message": "Aplikasi gratis, jangan diperjualbelikan",
   "show_maintenance": false,
-  "maintenance_title": "",
-  "maintenance_message": ""
+  "maintenance_title": "Aplikasi Dalam Perbaikan",
+  "maintenance_message": "Aplikasi sedang dalam pemeliharaan rutin. Silakan coba beberapa saat lagi."
 }
