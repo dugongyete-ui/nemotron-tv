@@ -21,8 +21,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # Android SDK sudah preinstall di runner ubuntu-latest
+      # (ANDROID_HOME=/usr/local/lib/android/sdk, lisensi sudah diterima).
+      - name: "Cek Android SDK"
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0" || true
 
       - name: "Restore keystore dari secret (fallback: buat keystore sementara)"
         env:
